@@ -68,7 +68,9 @@ flowchart LR
 
 All pan and zoom is done by manipulating the SVG `viewBox` attribute, not CSS transforms. The viewBox string is:
 
-$$\texttt{viewBox} = \text{"}p_x \;\; p_y \;\; W/z \;\; H/z\text{"}$$
+```
+viewBox = "${pan.x} ${pan.y} ${screenWidth / zoom} ${screenHeight / zoom}"
+```
 
 This means zooming in shrinks the viewBox (showing less world space), while panning shifts the viewBox origin. See [Canvas and Viewport](Canvas-and-Viewport) for the full math.
 

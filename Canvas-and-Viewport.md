@@ -6,13 +6,15 @@ The canvas is a standard SVG element. All pan and zoom is achieved by manipulati
 
 The viewBox defines which rectangle of world space is visible:
 
-$$\texttt{viewBox} = \text{"}p_x \;\; p_y \;\; W_{\text{screen}} / z \;\; H_{\text{screen}} / z\text{"}$$
+```
+viewBox = "${pan.x} ${pan.y} ${screenWidth / zoom} ${screenHeight / zoom}"
+```
 
-- $p_x, p_y$ — top-left corner of the visible region in world coordinates
-- $W_{\text{screen}} / z$ — visible width in world units (shrinks as zoom increases)
-- $H_{\text{screen}} / z$ — visible height in world units
+- **pan.x, pan.y** — top-left corner of the visible region in world coordinates
+- **screenWidth / zoom** — visible width in world units (shrinks as zoom increases)
+- **screenHeight / zoom** — visible height in world units
 
-Zooming in (larger $z$) makes the viewBox smaller, showing less world space but at higher magnification. Zooming out makes it larger.
+Zooming in (larger zoom value) makes the viewBox smaller, showing less world space but at higher magnification. Zooming out makes it larger.
 
 ## Coordinate Transforms
 
