@@ -105,38 +105,65 @@ Builds an NFA-epsilon from the AST using the **fragment model**. Each regex cons
 ### Construction Rules
 
 **Symbol** (`a`):
-```
-q_start ──a──► q_accept
+
+```mermaid
+stateDiagram-v2
+    direction LR
+    start --> accept : a
 ```
 
 **Epsilon** (`ε`):
-```
-q_start ──ε──► q_accept
+
+```mermaid
+stateDiagram-v2
+    direction LR
+    start --> accept : ε
 ```
 
 **Empty Set** (`∅`):
-```
-q_start          q_accept
-  (no transitions — accept is unreachable)
+
+```mermaid
+stateDiagram-v2
+    direction LR
+    start
+    accept
 ```
 
+No transitions — accept is unreachable.
+
 **Union** (`R₁ ∪ R₂`):
-```
-             ──ε──► R₁.start ──...──► R₁.accept ──ε──┐
-q_start ──┤                                            ├──► q_accept
-             ──ε──► R₂.start ──...──► R₂.accept ──ε──┘
+
+```mermaid
+stateDiagram-v2
+    direction LR
+    start --> R₁.start : ε
+    start --> R₂.start : ε
+    R₁.start --> R₁.accept : R₁
+    R₂.start --> R₂.accept : R₂
+    R₁.accept --> accept : ε
+    R₂.accept --> accept : ε
 ```
 
 **Concatenation** (`R₁ · R₂`):
-```
-R₁.start ──...──► R₁.accept ──ε──► R₂.start ──...──► R₂.accept
+
+```mermaid
+stateDiagram-v2
+    direction LR
+    R₁.start --> R₁.accept : R₁
+    R₁.accept --> R₂.start : ε
+    R₂.start --> R₂.accept : R₂
 ```
 
 **Kleene Star** (`R*`):
-```
-               ──ε──► R.start ──...──► R.accept ──ε──┐
-q_start ──┤                    ◄──ε──┘                 ├──► q_accept
-               ──────────────ε─────────────────────────┘
+
+```mermaid
+stateDiagram-v2
+    direction LR
+    start --> R.start : ε
+    start --> accept : ε
+    R.start --> R.accept : R
+    R.accept --> R.start : ε
+    R.accept --> accept : ε
 ```
 
 Four epsilon transitions: enter loop, skip loop (zero repetitions), loop back, exit loop.
