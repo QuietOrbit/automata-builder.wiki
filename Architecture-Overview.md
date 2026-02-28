@@ -29,32 +29,37 @@ graph TD
 ## Data Flow
 
 ```mermaid
-graph TD
-    subgraph stores ["Pinia Stores &ensp;(source of truth)"]
-        direction LR
-        A["automaton"]
-        B["selection"]
-        C["simulation"]
-        D["viewport"]
+flowchart LR
+    subgraph Stores
+        automaton2["automaton"]
+        selection2["selection"]
+        simulation2["simulation"]
+        viewport2["viewport"]
     end
 
-    subgraph composables ["Composables &ensp;(interaction logic)"]
-        direction LR
-        E["useCanvasInteraction<br/><i>pan/zoom via viewBox</i>"]
-        F["useDragState<br/><i>state node dragging</i>"]
-        G["useTransitionRouting<br/><i>arrow geometry</i>"]
+    subgraph Composables
+        CI["useCanvasInteraction"]
+        DS["useDragState"]
+        TR["useTransitionRouting"]
     end
 
-    subgraph components ["Vue Components &ensp;(rendering)"]
-        direction LR
-        H["SvgCanvas"]
-        I["StateNode"]
-        J["TransitionArrow"]
-        K["TupleBuilder"]
-        L["SimulationBar"]
+    subgraph Components
+        SC["SvgCanvas"]
+        SN["StateNode"]
+        TA["TransitionArrow"]
+        TB["TupleBuilder"]
+        SB["SimulationBar"]
     end
 
-    stores --> composables --> components
+    automaton2 --> TR
+    automaton2 --> DS
+    viewport2 --> CI
+    selection2 --> SN
+    simulation2 --> SB
+
+    CI --> SC
+    DS --> SN
+    TR --> TA
 ```
 
 ## Key Conventions
