@@ -28,7 +28,9 @@ For each state `s`:
    - Union all closures into the target set for `(s, sigma)`
 3. Mark `s` as accepting if any state in `closure(s)` is accepting
 
-$$\delta'(s, \sigma) = \bigcup_{q \;\in\; \text{closure}(s)} \;\; \bigcup_{t \;\in\; \delta(q,\, \sigma)} \text{closure}(t)$$
+In short: for each state $q$ in the epsilon closure of $s$, follow the $\sigma$-transitions to targets $t$, then take the epsilon closure of each $t$. Union everything together:
+
+$$\delta'(s, \sigma) = \text{closure}\Big(\lbrace\, t \mid q \in \text{closure}(s),\; t \in \delta(q, \sigma) \,\rbrace\Big)$$
 
 This produces an epsilon-free NFA that is equivalent to the original.
 
