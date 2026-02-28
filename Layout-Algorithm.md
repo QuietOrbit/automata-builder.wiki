@@ -67,21 +67,21 @@ When the graph isn't chain-like, `layoutForceDirected()` runs a Fruchterman-Rein
 
 ### Initialization
 
-States are placed on a circle of radius `k`, where `k = sqrt(area / n)` and `area = (n * hSpacing)^2`. Circle placement is deterministic and unbiased — the simulation converges purely on graph structure.
+States are placed on a circle of radius $k$, where $k = \sqrt{\text{area} / n}$ and $\text{area} = (n \cdot h_{\text{spacing}})^2$. Circle placement is deterministic and unbiased — the simulation converges purely on graph structure.
 
 ### Force Model
 
-**Repulsion** (all pairs, O(n^2)):
-```
-F_repel = k^2 / dist
-```
+**Repulsion** (all pairs, $O(n^2)$):
+
+$$F_{\text{repel}} = \frac{k^2}{d}$$
+
 Every pair of nodes pushes apart. Force is inversely proportional to distance.
 
 **Attraction** (edges only):
-```
-F_attract = (dist^2 / k) * weight
-```
-Connected nodes pull together. Force grows with distance. Bidirectional edges get `weight = 1.5` (vs 1.0 for unidirectional), keeping tightly-coupled states closer.
+
+$$F_{\text{attract}} = \frac{d^2}{k} \cdot w$$
+
+Connected nodes pull together. Force grows with distance. Bidirectional edges get $w = 1.5$ (vs $1.0$ for unidirectional), keeping tightly-coupled states closer.
 
 ### Simulation Loop (200 iterations)
 
@@ -89,8 +89,8 @@ Each iteration:
 1. Reset displacement vectors
 2. Apply all-pairs repulsion
 3. Apply edge attraction
-4. Clamp displacement by temperature: `min(displacement, temp)`
-5. Cool: `temp -= startTemp / 200` (linear schedule from `2k` to `0`)
+4. Clamp displacement by temperature: $\min(\text{displacement},\; t)$
+5. Cool: $t \leftarrow t - t_0 / 200$ &ensp;(linear schedule from $2k$ to $0$)
 
 ```
 Iteration:    0        50       100       150       200

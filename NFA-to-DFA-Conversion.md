@@ -28,9 +28,7 @@ For each state `s`:
    - Union all closures into the target set for `(s, sigma)`
 3. Mark `s` as accepting if any state in `closure(s)` is accepting
 
-```
-delta'(s, sigma) = Union of closure(t) for all t reachable via sigma from closure(s)
-```
+$$\delta'(s, \sigma) = \bigcup_{q \;\in\; \text{closure}(s)} \;\; \bigcup_{t \;\in\; \delta(q,\, \sigma)} \text{closure}(t)$$
 
 This produces an epsilon-free NFA that is equivalent to the original.
 
@@ -90,7 +88,7 @@ if needsTrapState:
 
 ### Safety Cap
 
-**Maximum 1,024 DFA states** (`MAX_DFA_STATES`). The subset construction can produce up to 2^n states from an n-state NFA. The cap prevents memory exhaustion for complex NFAs.
+**Maximum 1,024 DFA states** (`MAX_DFA_STATES`). The subset construction can produce up to $2^n$ states from an $n$-state NFA. The cap prevents memory exhaustion for complex NFAs.
 
 ## Trap State
 

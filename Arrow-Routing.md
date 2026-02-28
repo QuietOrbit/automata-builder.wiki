@@ -14,16 +14,16 @@ Each state is surrounded by 8 sectors (compass directions), each spanning 45 deg
               S (4)
 ```
 
-| Sector | Index | Angle (radians) |
-|--------|-------|-----------------|
-| N (top) | 0 | -pi/2 |
-| NE | 1 | -pi/4 |
-| E (right) | 2 | 0 |
-| SE | 3 | pi/4 |
-| S (bottom) | 4 | pi/2 |
-| SW | 5 | 3pi/4 |
-| W (left) | 6 | pi |
-| NW | 7 | -3pi/4 |
+| Sector | Index | Angle |
+|--------|-------|-------|
+| N (top) | 0 | $-\pi/2$ |
+| NE | 1 | $-\pi/4$ |
+| E (right) | 2 | $0$ |
+| SE | 3 | $\pi/4$ |
+| S (bottom) | 4 | $\pi/2$ |
+| SW | 5 | $3\pi/4$ |
+| W (left) | 6 | $\pi$ |
+| NW | 7 | $-3\pi/4$ |
 
 ## Routing Algorithm
 
@@ -49,15 +49,15 @@ reverseSector = angleToSector(naturalAngle + pi)  // target side
 
 ### Step 4: Spread Within Sectors
 
-When multiple arrows land in the same sector of the same state, they're spread evenly across **70% of the sector's 45-degree span**:
+When multiple arrows land in the same sector of the same state, they're spread evenly across 70% of the sector's $45°$ span:
 
-```
-  Single arrow:    clamped to sector center
-  Two arrows:      spread ±7.9° from center
-  Three arrows:    spread across ~31.5° range
-```
+| Arrows in sector | Spread |
+|------------------|--------|
+| 1 | Clamped to sector center |
+| 2 | $\pm 7.9°$ from center |
+| 3 | Across $\sim 31.5°$ range |
 
-Angles are always clamped to stay within `±22.5°` of the sector center to prevent crossing into adjacent sectors.
+Angles are always clamped to stay within $\pm 22.5°$ of the sector center to prevent crossing into adjacent sectors.
 
 ### Step 5: Assign Self-Loop Slots
 
@@ -73,11 +73,11 @@ A circular arc extending outward from the assigned sector, with a radial line se
 function computeSelfLoopPath(
   center: Position,
   radius: number,
-  sectorAngle?: number   // defaults to -pi/2 (top)
+  sectorAngle?: number   // defaults to -π/2 (top)
 ): TransitionPath
 ```
 
-The arc spans ±30 degrees around the sector center. The label is placed at `radius + 2 * SELF_LOOP_RADIUS + 8` units outward along the sector angle.
+The arc spans $\pm 30°$ around the sector center. The label is placed at $r + 2 \cdot R_{\text{loop}} + 8$ units outward along the sector angle.
 
 ### Straight Line (Unidirectional)
 
@@ -108,18 +108,16 @@ function computeCurvedPath(
 
 The control point is offset perpendicular to the source-target line:
 
-```
-controlPoint = midpoint(source, target) + CURVE_OFFSET * curveDirection * perpendicular(direction)
-```
+$$P_{\text{control}} = \text{midpoint}(S, T) + C_{\text{offset}} \cdot d \cdot \hat{n}$$
 
-The A->B arrow uses `curveDirection = 1` and the B->A arrow uses `-1`, creating symmetric separation.
+where $d \in \{+1, -1\}$ is the curve direction and $\hat{n}$ is the unit perpendicular. The A&rarr;B arrow uses $d = +1$ and the B&rarr;A arrow uses $d = -1$, creating symmetric separation.
 
 ## Constants
 
 | Constant | Value | Purpose |
 |----------|-------|---------|
 | `SECTOR_COUNT` | 8 | Angular sectors per state |
-| `SECTOR_WIDTH` | pi/4 (45deg) | Width of each sector |
+| `SECTOR_WIDTH` | $\pi/4$ (45°) | Width of each sector |
 | `STATE_RADIUS` | 30 | Base circle radius |
 | `SELF_LOOP_RADIUS` | 25 | Arc radius for self-loops |
 | `CURVE_OFFSET` | 50 | Bezier control point offset |

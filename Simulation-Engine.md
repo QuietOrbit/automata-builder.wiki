@@ -81,7 +81,7 @@ function epsilonClosure(stateIds: string[], transitions: Transition[]): string[]
 3. Add unseen targets to both closure and queue
 4. Return closure as array
 
-Handles epsilon cycles safely via visited-set check. Time: O(states + epsilon-transitions).
+Handles epsilon cycles safely via visited-set check. Time: $O(|Q| + |\delta_\varepsilon|)$.
 
 ## History Stack
 

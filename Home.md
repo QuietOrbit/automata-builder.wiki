@@ -19,7 +19,7 @@ A visual DFA/NFA builder and simulator for Theory of Computation courses. Build 
 ## What the App Does
 
 - **Build** automata visually by placing states and drawing transitions on an SVG canvas
-- **Define** automata via 5-tuple `(Q, Sigma, delta, q0, F)` in a sidebar form
+- **Define** automata via 5-tuple $(Q, \Sigma, \delta, q_0, F)$ in a sidebar form
 - **Simulate** input strings step-by-step with history (step forward, step back, run to end)
 - **Convert** NFA to DFA via subset construction
 - **Minimize** DFA using the Myhill-Nerode table-filling algorithm

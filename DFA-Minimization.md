@@ -34,7 +34,7 @@ q0 → q1 → q2    q0 → q1 → q2(accept)
 
 ## Phase 1: Transition Lookup Table
 
-Builds a `Map<stateId, Map<symbol, targetId>>` for O(1) transition lookup. This replaces linear scans during the iterative refinement phase.
+Builds a `Map<stateId, Map<symbol, targetId>>` for $O(1)$ transition lookup. This replaces linear scans during the iterative refinement phase.
 
 ## Phase 2: Distinguishability (Table-Filling)
 
@@ -42,24 +42,18 @@ The core of Myhill-Nerode. Marks pairs of states as **distinguishable** if they 
 
 ### Base Case
 
-Any pair `(a, b)` where one is accepting and the other is not is immediately marked:
+Any pair $(a, b)$ where one is accepting and the other is not is immediately marked:
 
-```
-if isAccept[a] ≠ isAccept[b] → mark (a, b) as distinguished
-```
+$$a \in F \oplus b \in F \implies \text{mark}(a, b)$$
 
 ### Iterative Refinement
 
 Repeatedly scan all unmarked pairs until no new marks are added (fixpoint):
 
-```
-for each unmarked pair (a, b):
-  for each symbol sigma in alphabet:
-    ta = delta(a, sigma)
-    tb = delta(b, sigma)
-    if (ta undefined XOR tb undefined) → mark (a, b)
-    else if ta ≠ tb and (ta, tb) already marked → mark (a, b)
-```
+For each unmarked pair $(a, b)$ and each symbol $\sigma \in \Sigma$:
+- Let $t_a = \delta(a, \sigma)$ and $t_b = \delta(b, \sigma)$
+- If exactly one is undefined &rarr; mark $(a, b)$
+- If $t_a \neq t_b$ and $(t_a, t_b)$ is already marked &rarr; mark $(a, b)$
 
 **Intuition:** two states are distinguishable if there's any input string that leads one to an accept state and the other to a non-accept state. The iterative pass discovers this by following transitions and checking if destinations are already known to be distinguishable.
 

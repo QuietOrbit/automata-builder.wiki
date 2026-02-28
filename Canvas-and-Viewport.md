@@ -6,15 +6,13 @@ The canvas is a standard SVG element. All pan and zoom is achieved by manipulati
 
 The viewBox defines which rectangle of world space is visible:
 
-```
-viewBox = "${pan.x} ${pan.y} ${screenWidth / zoom} ${screenHeight / zoom}"
-```
+$$\texttt{viewBox} = \text{"}p_x \;\; p_y \;\; W_{\text{screen}} / z \;\; H_{\text{screen}} / z\text{"}$$
 
-- **`pan.x, pan.y`** — top-left corner of the visible region in world coordinates
-- **`screenWidth / zoom`** — visible width in world units (shrinks as zoom increases)
-- **`screenHeight / zoom`** — visible height in world units
+- $p_x, p_y$ — top-left corner of the visible region in world coordinates
+- $W_{\text{screen}} / z$ — visible width in world units (shrinks as zoom increases)
+- $H_{\text{screen}} / z$ — visible height in world units
 
-Zooming in (larger `zoom` value) makes the viewBox smaller, showing less world space but at higher magnification. Zooming out makes it larger.
+Zooming in (larger $z$) makes the viewBox smaller, showing less world space but at higher magnification. Zooming out makes it larger.
 
 ## Coordinate Transforms
 
@@ -22,27 +20,13 @@ Zooming in (larger `zoom` value) makes the viewBox smaller, showing less world s
 
 Converts mouse/pointer coordinates (client pixels) to SVG world coordinates:
 
-```typescript
-function screenToWorld(screenX: number, screenY: number): Position {
-  return {
-    x: (screenX - rect.left) / zoom + pan.x,
-    y: (screenY - rect.top) / zoom + pan.y,
-  };
-}
-```
+$$w_x = \frac{s_x - \text{rect.left}}{z} + p_x \qquad w_y = \frac{s_y - \text{rect.top}}{z} + p_y$$
 
 ### World to Screen
 
 The inverse transform:
 
-```typescript
-function worldToScreen(worldX: number, worldY: number): Position {
-  return {
-    x: (worldX - pan.x) * zoom + rect.left,
-    y: (worldY - pan.y) * zoom + rect.top,
-  };
-}
-```
+$$s_x = (w_x - p_x) \cdot z + \text{rect.left} \qquad s_y = (w_y - p_y) \cdot z + \text{rect.top}$$
 
 ## Panning
 
@@ -52,7 +36,7 @@ Panning is implemented as pointer event handlers on the SVG background:
 2. **`onPanMove`** — Computes screen-space delta, scales by `1/zoom`, updates `pan.x/y`
 3. **`onPanEnd`** — Clears panning state
 
-The `1/zoom` scaling is critical: at 200% zoom, a 100px mouse movement should only shift the world by 50 units. At 50% zoom, the same movement shifts by 200 units.
+The $1/z$ scaling is critical: at 200% zoom, a 100px mouse movement should only shift the world by 50 units. At 50% zoom, the same movement shifts by 200 units.
 
 ## Wheel Zoom (Cursor-Preserving)
 
@@ -75,7 +59,9 @@ function onWheel(event: WheelEvent) {
 }
 ```
 
-**Why this works:** if the cursor was at world point `W` before zoom, we solve for the new `pan` that maps the same screen pixel back to `W` under the new zoom level.
+**Why this works:** if the cursor was at world point $W$ before zoom, we solve for the new pan that maps the same screen pixel back to $W$ under the new zoom level:
+
+$$p_x' = W_x - \frac{s_x - \text{rect.left}}{z'}$$
 
 ## Button Zoom
 
@@ -95,25 +81,13 @@ function zoomToCenter(targetZoom: number) {
 
 ## Fit to Content
 
-`fitToContent()` computes the union AABB of all state bounding boxes (accounting for circles, labels, self-loops, and start arrows), then sets zoom and pan to center the content with padding:
+`fitToContent()` computes the union AABB of all state bounding boxes (accounting for circles, labels, self-loops, and start arrows), then sets zoom and pan to center the content with padding.
 
-```typescript
-function fitToContent(visualInfos: StateVisualInfo[], padding = 50) {
-  const bounds = unionAABB(visualInfos.map(computeStateBounds));
-  // Expand by padding
-  bounds.minX -= padding;  bounds.maxX += padding;
-  bounds.minY -= padding;  bounds.maxY += padding;
+The zoom is chosen so the content fills the viewport:
 
-  zoom = Math.min(
-    rect.width / (bounds.maxX - bounds.minX),
-    rect.height / (bounds.maxY - bounds.minY),
-  );
-  zoom = clamp(zoom, MIN_ZOOM, MAX_ZOOM);
+$$z = \min\!\left(\frac{W_{\text{screen}}}{x_{\max} - x_{\min}},\;\; \frac{H_{\text{screen}}}{y_{\max} - y_{\min}}\right)$$
 
-  pan.x = (bounds.minX + bounds.maxX) / 2 - rect.width / zoom / 2;
-  pan.y = (bounds.minY + bounds.maxY) / 2 - rect.height / zoom / 2;
-}
-```
+Then pan is set so the content center aligns with the viewport center.
 
 ## Drag System
 
