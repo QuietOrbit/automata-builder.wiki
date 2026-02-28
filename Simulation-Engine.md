@@ -4,27 +4,19 @@ Step-by-step simulation of input strings against DFA and NFA automata. Supports 
 
 ## State Machine Lifecycle
 
-```
-                    ┌────────────────────┐
-                    │       Idle         │
-                    │  (no input set)    │
-                    └────────┬───────────┘
-                             │ step() → initializeFromIdle()
-                             ▼
-                    ┌────────────────────┐
-              ┌─────│     Running        │─────┐
-              │     │ (consuming input)  │     │
-              │     └────────┬───────────┘     │
-              │              │                 │
-   no valid   │    all input │consumed         │ all input
-   transition │              │                 │ consumed
-              │              │                 │
-              ▼         ┌────┴─────┐           ▼
-     ┌──────────┐       │          │    ┌───────────┐
-     │  Stuck   │  ┌────▼────┐ ┌───▼──────┐        │
-     │          │  │ Accepted│ │ Rejected  │        │
-     └──────────┘  │  (F)    │ │  (¬F)    │        │
-                   └─────────┘ └──────────┘
+```mermaid
+stateDiagram-v2
+    [*] --> Idle
+    Idle --> Running : step() → initializeFromIdle()
+
+    Running --> Running : step() — consume next symbol
+    Running --> Accepted : all input consumed, current ∈ F
+    Running --> Rejected : all input consumed, current ∉ F
+    Running --> Stuck : no valid transition for symbol
+
+    Accepted --> [*]
+    Rejected --> [*]
+    Stuck --> [*]
 ```
 
 **Status values** (`SimulationStatus` enum):

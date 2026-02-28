@@ -4,20 +4,13 @@ Converts an NFA (possibly with epsilon transitions) into an equivalent DFA using
 
 ## Pipeline
 
-```
-  NFA (from automaton store)
-       │
-       ├── removeEpsilonTransitions()
-       │     close → step → close for each state
-       │
-       ├── subsetConstruction()
-       │     BFS over powerset states
-       │
-       ├── ensureCompleteDfa()
-       │     add trap state ∅ for missing transitions
-       │
-       └── renameStatesSequentially()
-             q0, q1, q2, ...
+```mermaid
+flowchart TD
+    A["NFA<br/><i>from automaton store</i>"] --> B["removeEpsilonTransitions()<br/><i>close → step → close for each state</i>"]
+    B --> C["subsetConstruction()<br/><i>BFS over powerset states</i>"]
+    C --> D["ensureCompleteDfa()<br/><i>add trap state ∅ for<br/>missing transitions</i>"]
+    D --> E["renameStatesSequentially()<br/><i>q0, q1, q2, ...</i>"]
+    E --> F["DFA<br/><i>TupleData</i>"]
 ```
 
 ## Epsilon Removal

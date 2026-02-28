@@ -4,21 +4,13 @@ Converts a regular expression string into a clean NFA through a four-stage pipel
 
 ## Pipeline
 
-```
-  "(a ∪ b)*abb"
-       │
-       ├── tokenize()
-       │     character-by-character → Token[]
-       │
-       ├── parse()
-       │     recursive descent → RegexNode AST
-       │
-       ├── thompson build()
-       │     fragment-based → NFA-ε (TupleData)
-       │
-       └── simplifyNfa()
-             ε-removal → merge → dead removal → rename
-             → clean NFA (TupleData)
+```mermaid
+flowchart TD
+    A["Regex string<br/><i>&quot;(a ∪ b)*abb&quot;</i>"] --> B["tokenize()<br/><i>character-by-character → Token[]</i>"]
+    B --> C["parse()<br/><i>recursive descent → RegexNode AST</i>"]
+    C --> D["Thompson build()<br/><i>fragment-based → NFA-ε</i>"]
+    D --> E["simplifyNfa()<br/><i>ε-removal → merge →<br/>dead removal → rename</i>"]
+    E --> F["Clean NFA<br/><i>TupleData</i>"]
 ```
 
 ## Stage 1: Tokenizer

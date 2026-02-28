@@ -4,20 +4,21 @@ The app follows a unidirectional data flow: **Pinia stores** are the single sour
 
 ## Store Relationships
 
-```
-                    ┌──────────────┐
-                    │   automaton  │  ← CRUD for states & transitions
-                    │              │     alphabet derived from transitions
-                    └──────┬───────┘
-                           │
-              ┌────────────┼────────────┐
-              │            │            │
-     ┌────────▼───┐  ┌─────▼─────┐  ┌──▼────────┐
-     │  selection  │  │ simulation│  │  viewport  │
-     │             │  │           │  │            │
-     │ one entity  │  │ step/back │  │ pan, zoom  │
-     │ at a time   │  │ DFA / NFA │  │ fit signal │
-     └─────────────┘  └───────────┘  └────────────┘
+```mermaid
+graph TD
+    automaton["<b>automaton</b><br/>CRUD for states & transitions<br/>alphabet derived from transitions"]
+    selection["<b>selection</b><br/>one entity at a time"]
+    simulation["<b>simulation</b><br/>step / back<br/>DFA & NFA modes"]
+    viewport["<b>viewport</b><br/>pan, zoom<br/>fit-to-content signal"]
+
+    automaton --> selection
+    automaton --> simulation
+    automaton --> viewport
+
+    style automaton fill:#4a90d9,color:#fff,stroke:#2a6cb8
+    style selection fill:#6c757d,color:#fff,stroke:#495057
+    style simulation fill:#6c757d,color:#fff,stroke:#495057
+    style viewport fill:#6c757d,color:#fff,stroke:#495057
 ```
 
 - **automaton** owns all state and transition data. Alphabet is a computed getter (never stored directly).
@@ -27,23 +28,33 @@ The app follows a unidirectional data flow: **Pinia stores** are the single sour
 
 ## Data Flow
 
-```
-  Pinia Stores (source of truth)
-       │
-       ▼
-  Composables (interaction logic)
-       │  useCanvasInteraction  ← pan/zoom via viewBox
-       │  useDragState          ← state node dragging
-       │  useTransitionRouting  ← arrow geometry computation
-       │
-       ▼
-  Vue Components (rendering)
-       │  SvgCanvas.vue         ← SVG container + event delegation
-       │  StateNode.vue         ← circle + name label
-       │  TransitionArrow.vue   ← SVG path + arrowhead + label
-       │  TupleBuilder.vue      ← 5-tuple sidebar form
-       │  SimulationBar.vue     ← input + step controls
-       ▼
+```mermaid
+graph TD
+    subgraph stores ["Pinia Stores &ensp;(source of truth)"]
+        direction LR
+        A["automaton"]
+        B["selection"]
+        C["simulation"]
+        D["viewport"]
+    end
+
+    subgraph composables ["Composables &ensp;(interaction logic)"]
+        direction LR
+        E["useCanvasInteraction<br/><i>pan/zoom via viewBox</i>"]
+        F["useDragState<br/><i>state node dragging</i>"]
+        G["useTransitionRouting<br/><i>arrow geometry</i>"]
+    end
+
+    subgraph components ["Vue Components &ensp;(rendering)"]
+        direction LR
+        H["SvgCanvas"]
+        I["StateNode"]
+        J["TransitionArrow"]
+        K["TupleBuilder"]
+        L["SimulationBar"]
+    end
+
+    stores --> composables --> components
 ```
 
 ## Key Conventions

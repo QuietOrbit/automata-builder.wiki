@@ -4,24 +4,21 @@ Auto-positions states when constructing an automaton from a 5-tuple definition. 
 
 ## Pipeline Overview
 
-```
-  computeLayout()
-       │
-       ├── BFS from start state → reachable / unreachable
-       │
-       ├── findDominantPath() → longest simple path via DFS
-       │
-       ├── isChainLike() → cross-edge density check
-       │
-       ├─── YES ──► layoutChainWithOffPath()
-       │                 horizontal backbone + off-path placement
-       │
-       └─── NO ───► layoutForceDirected()
-                         Fruchterman-Reingold simulation
-                              │
-                              ├── rotateStartLeft()
-                              ├── scaleToTargetSpacing()
-                              └── resolveCollisions()
+```mermaid
+flowchart TD
+    A["computeLayout()"] --> B["BFS from start state"]
+    B --> C["findDominantPath()<br/><i>longest simple path via DFS</i>"]
+    C --> D{"isChainLike()?<br/><i>≥60% coverage &<br/>low cross-edge density</i>"}
+
+    D -- Yes --> E["layoutChainWithOffPath()<br/><i>horizontal backbone +<br/>off-path placement</i>"]
+
+    D -- No --> F["layoutForceDirected()<br/><i>Fruchterman-Reingold<br/>200 iterations</i>"]
+    F --> G["rotateStartLeft()"]
+    G --> H["scaleToTargetSpacing()"]
+    H --> I["resolveCollisions()"]
+
+    E --> J["Position[]"]
+    I --> J
 ```
 
 ## Entry Point

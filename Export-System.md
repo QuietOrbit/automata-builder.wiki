@@ -6,26 +6,15 @@ Exports the automaton canvas as SVG, PNG, JPEG, or JSON. The pipeline clones the
 
 ### Pipeline
 
-```
-  Live SVG element
-       │
-       ├── computeContentBounds()
-       │     tight AABB around all states + 80px padding
-       │
-       ├── clone SVG (deep copy)
-       │
-       ├── inlineStyles()
-       │     resolve CSS variables → inline style attributes
-       │
-       ├── remove grid elements
-       │     .grid-bg, #grid, #grid-major
-       │
-       ├── insert background rect
-       │     color from --color-bg
-       │
-       ├── set viewBox to content bounds
-       │
-       └── serialize to XML string
+```mermaid
+flowchart TD
+    A["Live SVG element"] --> B["computeContentBounds()<br/><i>tight AABB + 80px padding</i>"]
+    B --> C["Clone SVG<br/><i>deep copy</i>"]
+    C --> D["inlineStyles()<br/><i>resolve CSS variables →<br/>inline style attributes</i>"]
+    D --> E["Remove grid elements<br/><i>.grid-bg, #grid, #grid-major</i>"]
+    E --> F["Insert background rect<br/><i>color from --color-bg</i>"]
+    F --> G["Set viewBox to<br/>content bounds"]
+    G --> H["Serialize to XML string"]
 ```
 
 ### Style Inlining
@@ -65,31 +54,17 @@ Renders the SVG to a `<canvas>` element at 2x resolution for retina-quality outp
 
 ### Pipeline
 
-```
-  Prepared SVG (from SVG export pipeline)
-       │
-       ├── serialize to XML string
-       │
-       ├── encode as data URL
-       │     "data:image/svg+xml;charset=utf-8," + encodeURIComponent(xml)
-       │
-       ├── load as <img>
-       │     await new Promise(resolve => img.onload = resolve)
-       │
-       ├── create <canvas> at 2x dimensions
-       │     canvas.width = bounds.width * 2
-       │     canvas.height = bounds.height * 2
-       │
-       ├── fill background (JPEG only)
-       │     ctx.fillStyle = "#ffffff"
-       │     ctx.fillRect(0, 0, canvas.width, canvas.height)
-       │
-       ├── draw image onto canvas
-       │     ctx.drawImage(img, 0, 0, canvas.width, canvas.height)
-       │
-       └── canvas.toBlob(mimeType, quality)
-             PNG: lossless
-             JPEG: quality 0.95
+```mermaid
+flowchart TD
+    A["Prepared SVG"] --> B["Serialize to XML string"]
+    B --> C["Encode as data URL<br/><i>data:image/svg+xml;charset=utf-8,...</i>"]
+    C --> D["Load as &lt;img&gt;"]
+    D --> E["Create &lt;canvas&gt; at 2x"]
+    E --> F{"JPEG?"}
+    F -- Yes --> G["Fill white background"]
+    F -- No --> H["Draw image onto canvas"]
+    G --> H
+    H --> I["canvas.toBlob()<br/><i>PNG: lossless / JPEG: 0.95</i>"]
 ```
 
 **Why 2x?** Standard screens render at 1x, but retina/HiDPI screens use 2x pixel density. Rendering at 2x ensures crisp output on all displays.
