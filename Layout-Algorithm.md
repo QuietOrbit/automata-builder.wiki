@@ -71,17 +71,17 @@ States are placed on a circle of radius $k$, where $k = \sqrt{\text{area} / n}$ 
 
 ### Force Model
 
-**Repulsion** (all pairs, $O(n^2)$):
+**Repulsion** — all pairs, $O(n^2)$
 
 $$F_{\text{repel}} = \frac{k^2}{d}$$
 
 Every pair of nodes pushes apart. Force is inversely proportional to distance.
 
-**Attraction** (edges only):
+**Attraction** — edges only
 
 $$F_{\text{attract}} = \frac{d^2}{k} \cdot w$$
 
-Connected nodes pull together. Force grows with distance. Bidirectional edges get $w = 1.5$ (vs $1.0$ for unidirectional), keeping tightly-coupled states closer.
+Connected nodes pull together. Force grows with distance. Bidirectional edges get $w = 1.5$ (vs 1.0 for unidirectional), keeping tightly-coupled states closer.
 
 ### Simulation Loop (200 iterations)
 
