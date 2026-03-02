@@ -240,15 +240,15 @@ States $q_0 \to q_1 \to q_2 \to q_0$ forming a directed triangle.
 
 | Phase | Complexity | Notes |
 |-------|-----------|-------|
-| Initialization | $O(n)$ | Circle position computation |
-| Edge list construction | $O(n + |E|)$ | One pass over adjacency list |
-| Per-iteration repulsion | $O(n^2)$ | All-pairs comparison |
-| Per-iteration attraction | $O(|E|)$ | One pass over edges |
-| **Total simulation** | $O(I \cdot (n^2 + |E|))$ | $I = 200$ iterations |
+| Initialization | `O(n)` | Circle position computation |
+| Edge list construction | `O(n + \|E\|)` | One pass over adjacency list |
+| Per-iteration repulsion | `O(n²)` | All-pairs comparison |
+| Per-iteration attraction | `O(\|E\|)` | One pass over edges |
+| **Total simulation** | **`O(I · (n² + \|E\|))`** | **I = 200 iterations** |
 
-For typical automata ($n < 30$, $|E| < 100$), the simulation completes in under a millisecond. The $O(n^2)$ repulsion phase is the bottleneck, but it only becomes a problem for graphs with hundreds of nodes — far beyond typical automata.
+For typical automata (n < 30, \|E\| < 100), the simulation completes in under a millisecond. The O(n²) repulsion phase is the bottleneck, but it only becomes a problem for graphs with hundreds of nodes — far beyond typical automata.
 
-> **Note:** For very large graphs ($n > 1000$), production force-directed engines use spatial data structures like Barnes-Hut octrees to approximate long-range repulsion in $O(n \log n)$. This isn't needed for our use case.
+> **Note:** For very large graphs (n > 1000), production force-directed engines use spatial data structures like Barnes-Hut octrees to approximate long-range repulsion in O(n log n). This isn't needed for our use case.
 
 ---
 
