@@ -35,6 +35,7 @@ For specific algorithms, these are the most interesting pages:
 | Page | What You'll Learn |
 |------|-------------------|
 | [Layout Algorithm](Layout-Algorithm) | How states auto-position using chain detection + force-directed simulation |
+| [Force-Directed Layout](Force-Directed-Layout) | Deep dive into the Fruchterman-Reingold physics simulation |
 | [Arrow Routing](Arrow-Routing) | How transition arrows avoid overlap via sector-based angle assignment |
 | [Simulation Engine](Simulation-Engine) | DFA vs NFA step semantics, epsilon closure, history stack |
 | [NFA to DFA Conversion](NFA-to-DFA-Conversion) | Subset construction with epsilon removal preprocessing |

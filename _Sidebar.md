@@ -9,6 +9,7 @@
 
 **Algorithms**
 - [Layout Algorithm](Layout-Algorithm)
+  - [Force-Directed Layout](Force-Directed-Layout)
 - [Arrow Routing](Arrow-Routing)
 - [Simulation Engine](Simulation-Engine)
 

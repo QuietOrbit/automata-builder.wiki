@@ -63,40 +63,15 @@ Even with a dominant path, the graph might have too many cross-edges for a clean
 
 ## Force-Directed Layout
 
-When the graph isn't chain-like, `layoutForceDirected()` runs a Fruchterman-Reingold physics simulation.
+When the graph isn't chain-like, `layoutForceDirected()` runs a **Fruchterman-Reingold** physics simulation. States act as repelling particles and transitions act as springs — the system settles into an equilibrium that naturally reflects the graph's structure.
 
-### Initialization
+For a comprehensive explanation of the algorithm, the physics model, why it works, and implementation details, see the dedicated **[Force-Directed Layout](Force-Directed-Layout)** page.
 
-States are placed on a circle of radius $k$, where $k = \sqrt{\text{area} / n}$ and $\text{area} = (n \cdot h_{\text{spacing}})^2$. Circle placement is deterministic and unbiased — the simulation converges purely on graph structure.
+**Quick summary:**
 
-### Force Model
-
-**Repulsion** — all pairs, $O(n^2)$
-
-$$F_{\text{repel}} = \frac{k^2}{d}$$
-
-Every pair of nodes pushes apart. Force is inversely proportional to distance.
-
-**Attraction** — edges only
-
-$$F_{\text{attract}} = \frac{d^2}{k} \cdot w$$
-
-Connected nodes pull together. Force grows with distance. Bidirectional edges get $w = 1.5$ (vs 1.0 for unidirectional), keeping tightly-coupled states closer.
-
-### Simulation Loop (200 iterations)
-
-Each iteration:
-1. Reset displacement vectors
-2. Apply all-pairs repulsion
-3. Apply edge attraction
-4. Clamp displacement by temperature: $\min(\text{displacement},\; t)$
-5. Cool: $t \leftarrow t - t_0 / 200$ &ensp;(linear schedule from $2k$ to $0$)
-
-```
-Iteration:    0        50       100       150       200
-Temperature:  2k       1.5k      k        0.5k       0
-Movement:    large    moderate   settling  fine-tune  frozen
-```
+- **Forces:** All-pairs repulsion ($k^2/d$) keeps nodes apart; edge attraction ($d^2/k \cdot w$) pulls connected nodes to ideal distance $k$. Bidirectional edges get 1.5× attraction weight.
+- **Simulation:** 200 iterations with linear temperature cooling (simulated annealing). High temperature allows large structural moves early; low temperature fine-tunes positions.
+- **Initialization:** Deterministic circle placement — no randomness, so the same graph always produces the same layout.
 
 ### Post-Processing
 
