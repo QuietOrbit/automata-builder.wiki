@@ -258,11 +258,9 @@ q0 is the start state. q9 is the only accept state. The star construct (q0–q7)
 ### Simplify → 2 states
 
 ```mermaid
-stateDiagram-v2
-    direction LR
-
-    q0 --> q0 : a, b
-    q0 --> q1 : a
+flowchart LR
+    q0((q0)) -->|a, b| q0
+    q0 -->|a| q1(((q1)))
 ```
 
 q0 is start, q1 is accept. Epsilon closure collapsed the 10 Thompson states down to 2 — q0 represents "haven't committed to the final `a` yet" and q1 represents "just read the final `a`."
