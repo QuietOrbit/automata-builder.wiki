@@ -122,13 +122,7 @@ The simulation runs for 200 iterations. Each iteration:
 
 **Step 3 — Edge attraction** is $O(|E|)$. For each edge, we compute the distance between endpoints, the attractive force, and accumulate the displacement (again, equal and opposite).
 
-**Step 4 — Clamped application** prevents nodes from jumping too far in a single iteration. The displacement is clamped to the current temperature:
-
-$$\text{clamp} = \frac{\min(|\vec{d}|, \; t)}{|\vec{d}|}$$
-
-$$\vec{p}_{\text{new}} = \vec{p}_{\text{old}} + \vec{d} \cdot \text{clamp}$$
-
-A node can move at most $t$ units per iteration, regardless of how large the forces are.
+**Step 4 — Clamped application** prevents nodes from jumping too far in a single iteration. If a node's total displacement exceeds the current temperature *t*, it gets scaled down so the node moves exactly *t* units in the same direction. A node can never move more than *t* units per iteration, regardless of how large the forces are.
 
 ### Temperature and Simulated Annealing
 
