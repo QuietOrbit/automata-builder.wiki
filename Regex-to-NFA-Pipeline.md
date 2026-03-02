@@ -214,23 +214,58 @@ Renames surviving states to `q0, q1, q2, ...` with the start state always as `q0
 
 ## End-to-End Example
 
+Walking through `"(a ∪ b)*a"` — matches any string of `a`s and `b`s that ends with `a`.
+
+### Tokenize
+
 ```
-Input:    "(a ∪ b)*a"
-
-Tokenize: ( a ∪ b ) * a
-
-Parse:    Concat(Star(Union(Symbol(a), Symbol(b))), Symbol(a))
-
-Thompson: 10 states, 12 transitions (many ε)
-          q0 ─ε→ q1 ─ε→ q2 ─a→ q3 ─ε→ q6 ─ε→ q1
-                       └─ε→ q4 ─b→ q5 ─ε→ q6
-               └─ε→ q7
-          q7 ─ε→ q8 ─a→ q9(accept)
-
-Simplify: 2 states
-          q0 ──a,b──► q0
-          q0 ──a────► q1(accept)
+LParen("(")  Symbol("a")  Union("∪")  Symbol("b")  RParen(")")  Star("*")  Symbol("a")  EOF
 ```
+
+### Parse
+
+```
+Concat
+├── Star
+│   └── Union
+│       ├── Symbol("a")
+│       └── Symbol("b")
+└── Symbol("a")
+```
+
+### Thompson Build → 10 states, 11 epsilon transitions
+
+```mermaid
+stateDiagram-v2
+    direction LR
+
+    q0 --> q1 : ε
+    q0 --> q7 : ε
+    q1 --> q2 : ε
+    q1 --> q4 : ε
+    q2 --> q3 : a
+    q4 --> q5 : b
+    q3 --> q6 : ε
+    q5 --> q6 : ε
+    q6 --> q1 : ε
+    q6 --> q7 : ε
+    q7 --> q8 : ε
+    q8 --> q9 : a
+```
+
+q0 is the start state. q9 is the only accept state. The star construct (q0–q7) generates most of the epsilon transitions — enter/skip/loop-back/exit.
+
+### Simplify → 2 states
+
+```mermaid
+stateDiagram-v2
+    direction LR
+
+    q0 --> q0 : a, b
+    q0 --> q1 : a
+```
+
+q0 is start, q1 is accept. Epsilon closure collapsed the 10 Thompson states down to 2 — q0 represents "haven't committed to the final `a` yet" and q1 represents "just read the final `a`."
 
 ## Key Files
 
