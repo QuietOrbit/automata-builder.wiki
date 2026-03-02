@@ -259,5 +259,5 @@ For typical automata (n < 30, \|E\| < 100), the simulation completes in under a 
 
 ## 9. Further Reading
 
-- Fruchterman, T.M.J. and Reingold, E.M. (1991). "Graph Drawing by Force-Directed Placement." *Software — Practice and Experience*, 21(11), 1129–1164.
-- Kobourov, S.G. (2012). "Spring Embedders and Force Directed Graph Drawing Algorithms." *arXiv:1201.3011*. A comprehensive survey of force-directed methods.
+- Fruchterman, T.M.J. and Reingold, E.M. (1991). ["Graph Drawing by Force-Directed Placement."](https://reingold.co/force-directed.pdf) *Software — Practice and Experience*, 21(11), 1129–1164.
+- Kobourov, S.G. (2012). ["Spring Embedders and Force Directed Graph Drawing Algorithms."](https://arxiv.org/abs/1201.3011) *arXiv:1201.3011*. A comprehensive survey of force-directed methods.
