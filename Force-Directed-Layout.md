@@ -183,7 +183,7 @@ Textbook convention places the start state on the left with an incoming arrow. T
 
 `rotateStartLeft()` fixes this by:
 1. Computing the centroid (geometric center) of all reachable states
-2. Finding the angle from centroid to start state: $\theta = \text{atan2}(y_s - y_c, \; x_s - x_c)$
+2. Finding the angle θ from centroid to start state using the difference in their x and y coordinates
 3. Rotating all positions so that angle becomes $\pi$ (pointing left)
 
 The rotation uses a standard 2D rotation matrix around the centroid, which preserves all inter-node distances — it's a rigid transformation.
